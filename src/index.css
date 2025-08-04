@@ -1,0 +1,313 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+
+/* CSS DESIGN USING MOBILE-FIRST APPROACH */
+:root {
+  /* Typography */
+  --FF: "Rubik", sans-serif;
+  --FS-Body: 1.125rem;
+  --FS-Heading: 2rem;
+  /* Colors */
+  /* Primary */
+  --Gray-950: hsl(0, 0%, 17%);
+  --Gray-400: hsl(0, 0%, 58%);
+  /* Neutral */
+  /* box shadow*/
+  --shadow-1: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-3: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-4: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  /* rest of the vars */
+  --transition: 0.3s ease-in-out all;
+  /* colors */
+  --primary-100: #fae8ff;
+  --primary-200: #f5d0fe;
+  --primary-300: #f0abfc;
+  --primary-400: #e879f9;
+  --primary-500: #d946ef;
+  --primary-600: #c026d3;
+  --primary-700: #a21caf;
+  --primary-800: #86198f;
+  --primary-900: #701a75;
+
+  /* grey */
+  --grey-50: #f8fafc;
+  --grey-100: #f1f5f9;
+  --grey-200: #e2e8f0;
+  --grey-300: #cbd5e1;
+  --grey-400: #94a3b8;
+  --grey-500: #64748b;
+  --grey-600: #475569;
+  --grey-700: #334155;
+  --grey-800: #1e293b;
+  --grey-900: #0f172a;
+  /* rest of the colors */
+  --black: #222;
+  --white: #fff;
+  --red-light: #f8d7da;
+  --red-dark: #842029;
+  --green-light: #d1e7dd;
+  --green-dark: #0f5132;
+}
+
+/* CSS RESET */
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Prevent font size inflation */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  scroll-behavior: smooth;
+  overflow: scroll;
+  font-size: 100%;
+}
+
+/* Remove default margin in favour of better control in authored CSS */
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-size: var(--FS-Heading);
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+a {
+  text-decoration: none;
+}
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Set core body defaults */
+body {
+  /* transition: background-color 3s ease-in-out; */
+  /* transition: color 3s ease-in-out; */
+  min-height: 100vh;
+  line-height: 1;
+  font-optical-sizing: auto;
+  /* background-color: var(--Very-Dark-Gray); */
+  color: var(--Gray-950);
+  font-family: var(--FF);
+  font-size: var(--FS-Body);
+  font-weight: 400;
+  /* display: flex;
+  padding: 0 2rem;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center; */
+}
+
+/* Set shorter line heights on headings and interactive elements */
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.5;
+}
+
+/* Make images easier to work with */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* loader */
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading {
+  margin: 5rem auto;
+  width: 6rem;
+  height: 6rem;
+  border: 5px solid var(--grey-400);
+  border-radius: 50%;
+  border-top-color: var(--primary-500);
+  animation: spinner 0.6s linear infinite;
+  /* margin: 0 auto; */
+}
+
+/* content style */
+
+main {
+  width: 100%;
+  position: relative;
+}
+.title {
+  text-align: center;
+  padding: 1.5rem 0;
+  color: var(--white);
+}
+
+.imgDesktop,
+.imgMobile {
+  width: 100%;
+  position: absolute;
+  top: 0;
+  z-index: -1;
+  height: 100vh;
+}
+
+.imgDesktop {
+  display: none;
+}
+
+.form-container {
+  max-width: 500px;
+  width: 100%;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 1rem auto;
+}
+
+.form-container input {
+  width: 100%;
+  padding: 0.8rem;
+  color: var(--Gray-950);
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+  box-shadow: var(--shadow-2);
+  border: transparent;
+  cursor: pointer;
+  margin-bottom: 8rem;
+}
+.form-container input::placeholder {
+  color: var(--Gray-400);
+}
+
+.form-container .btn {
+  padding: 0.8rem 1.2rem;
+  background-color: var(--Gray-950);
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+  transition: var(--transition);
+  cursor: pointer;
+  border: transparent;
+  margin-bottom: 8rem;
+}
+
+.form-container .btn:hover,
+.form-container .btn:active {
+  background-color: var(--Gray-400);
+}
+
+.form-container .arrow-img {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+}
+
+/* MyIcon.css */
+.icon-wrapper {
+  border: transparent;
+  box-shadow: var(--shadow-1);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.icon-wrapper:hover {
+  transform: scale(1.1);
+}
+
+.card {
+  border: transparent;
+  background-color: var(--white);
+  width: 80%;
+  max-width: 350px;
+  border-radius: 15px;
+  padding: 1.5rem 0;
+  display: grid;
+  justify-content: center;
+  position: absolute;
+  top: 12rem;
+  right: 0;
+  left: 0;
+  margin: 0 auto;
+  box-shadow: var(--shadow-1);
+  gap: 1rem;
+}
+
+.card p {
+  color: var(--Gray-400);
+  text-align: center;
+}
+
+.card h5 {
+  font-size: 1.5rem;
+  text-align: center;
+}
+/* Tablet Styles */
+@media (min-width: 768px) {
+}
+
+/* Desktop Styles */
+@media (min-width: 1280px) {
+  .imgMobile {
+    display: none;
+  }
+  .imgDesktop {
+    display: block;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 900px;
+    grid-template-columns: repeat(4, 200px);
+    height: 25vh;
+    align-items: center;
+  }
+
+  .card p,
+  .card h5 {
+    text-align: start;
+  }
+
+  .card .border {
+    border-left: 1px solid var(--Gray-400);
+    padding-left: 1rem;
+  }
+}
