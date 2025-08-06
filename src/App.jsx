@@ -13,7 +13,7 @@ const App = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-
+  const [isValid, setIsValid] = useState(null);
   const fetchData = async () => {
     const url = `https://geo.ipify.org/api/v2/country,city?apiKey=${apiKey}&ipAddress=${searchTerm}`;
     try {
@@ -48,9 +48,16 @@ const App = () => {
     );
   }
 
+  const ipRegex =
+    /^(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)){3}$/;
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    parseInt(searchTerm);
+    if (!searchTerm.trim()) {
+      setIsValid(false);
+      return;
+    }
+    setIsValid(ipRegex.test(searchTerm.trim()));
   };
   return (
     <main>
@@ -63,6 +70,7 @@ const App = () => {
         searchTerm={searchTerm}
         handleSubmit={handleSubmit}
         setSearchTerm={setSearchTerm}
+        isValid={isValid}
       />
       <Details data={data} />
       <Map data={data} />

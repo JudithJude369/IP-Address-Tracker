@@ -196,6 +196,7 @@ main {
   display: grid;
   grid-template-columns: 1fr auto;
   margin: 1rem auto;
+  position: relative;
 }
 
 .form-container input {
@@ -233,6 +234,16 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.form-container .error-message {
+  position: absolute;
+  color: red;
+  font-size: 0.9rem;
+  top: 3.5rem;
+  right: 0;
+  left: 0;
+  text-align: center;
 }
 
 .leaflet-container {
