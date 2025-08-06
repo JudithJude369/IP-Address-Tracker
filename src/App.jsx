@@ -6,16 +6,15 @@ import Details from "./components/Details";
 import { useEffect, useState } from "react";
 import Loading from "./components/Loading";
 
-const apiKey = import.meta.env.VITE_IPIFY_API_KEY;
-
 const App = () => {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [isValid, setIsValid] = useState(null);
+
   const fetchData = async () => {
-    const url = `https://geo.ipify.org/api/v2/country,city?apiKey=${apiKey}&ipAddress=${searchTerm}`;
+    const url = `https://free.freeipapi.com/api/json/${searchTerm}`;
     try {
       const response = await fetch(url);
       if (!response) {
@@ -51,13 +50,18 @@ const App = () => {
   const ipRegex =
     /^(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)){3}$/;
 
+  const handleChange = (e) => {
+    const value = e.target.value;
+    setSearchTerm(value);
+    if (value.trim() === "") {
+      setIsValid(null);
+    } else {
+      setIsValid(ipRegex.test(value.trim()));
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!searchTerm.trim()) {
-      setIsValid(false);
-      return;
-    }
-    setIsValid(ipRegex.test(searchTerm.trim()));
   };
   return (
     <main>
@@ -69,7 +73,7 @@ const App = () => {
       <FormInput
         searchTerm={searchTerm}
         handleSubmit={handleSubmit}
-        setSearchTerm={setSearchTerm}
+        handleChange={handleChange}
         isValid={isValid}
       />
       <Details data={data} />

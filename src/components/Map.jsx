@@ -16,9 +16,8 @@ const ChangeMapView = ({ coords }) => {
 };
 
 const Map = ({ data }) => {
-  const lat = data?.location?.lat;
-  const lng = data?.location?.lng;
-
+  const lat = data?.latitude;
+  const lng = data?.longitude;
   if (!lat || !lng) return null;
 
   const position = [lat, lng];
@@ -44,7 +43,7 @@ const Map = ({ data }) => {
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       <Marker position={position} icon={myStyledIcon}>
-        <Popup>{`IP: ${data?.ip}`}</Popup>
+        <Popup>{`IP: ${data?.ipAddress}`}</Popup>
       </Marker>
     </MapContainer>
   );

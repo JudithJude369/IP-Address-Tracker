@@ -270,7 +270,7 @@ main {
   width: 80%;
   max-width: 350px;
   border-radius: 15px;
-  padding: 1.5rem 0;
+  padding: 1.5rem 1rem;
   display: grid;
   justify-content: center;
   position: absolute;
@@ -307,7 +307,7 @@ main {
   .card {
     width: 100%;
     max-width: 900px;
-    grid-template-columns: repeat(4, 200px);
+    grid-template-columns: repeat(4, 1fr);
     height: 25vh;
     align-items: center;
   }
