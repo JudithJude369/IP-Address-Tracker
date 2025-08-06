@@ -14,7 +14,7 @@ const FormInput = ({ searchTerm, handleSubmit, setSearchTerm, isValid }) => {
       </button>
       {isValid !== null && (
         <p className="error-message">
-          {isValid ? "" : "Please enter a valid IP address"}{" "}
+          {isValid ? "" : "Please enter a valid IP address"}
         </p>
       )}
     </form>
